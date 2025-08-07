@@ -1,8 +1,6 @@
-# Lazy::Sunday::1883
+# Lazy Sunday 1883
 
-Welcome to your new gem! In this directory, you'll find the files you need to be able to package up your Ruby library into a gem. Put your Ruby code in the file `lib/lazy/sunday/1883`. To experiment with that code, run `bin/console` for an interactive prompt.
-
-TODO: Delete this and the text above, and describe your gem
+This gem provides a patch for the Stripe Ruby SDK, allowing access to private preview features.
 
 ## Installation
 
@@ -22,14 +20,62 @@ Or install it yourself as:
 
 ## Usage
 
-TODO: Write usage instructions here
+First, initialize the Stripe client as you normally would. Then, create a new patch instance, passing the client to the `Lazy::Sunday::Patch.new` method.
+
+```ruby
+require 'stripe'
+require 'lazy/sunday/lazy-sunday-1883'
+
+stripe = Stripe::Client.new(api_key: 'sk_test_...')
+patch = Lazy::Sunday::Patch.new(stripe)
+```
+
+### Scripts
+
+The `Scripts` resource provides methods for interacting with the `/v2/core/script` API.
+
+```ruby
+# Create a script
+script = patch.scripts.create(
+  script: "...",
+  name: "My Script"
+)
+
+# List all scripts
+scripts = patch.scripts.list
+
+# Retrieve a script
+script = patch.scripts.retrieve(script.id)
+
+# Update a script
+script = patch.scripts.update(script.id, name: "My Updated Script")
+
+# Delete a script
+patch.scripts.delete(script.id)
+```
+
+### Subscriptions
+
+The `Subscriptions` resource is a patched version of the standard Stripe `Subscription` resource. It adds support for the `cycling_options` parameter.
+
+```ruby
+# Create a subscription with cycling options
+subscription = patch.subscriptions.create(
+  customer: 'cus_...',
+  items: [{ price: 'price_...' }],
+  cycling_options: { period: 'month' }
+)
+
+# Retrieve a subscription
+subscription = patch.subscriptions.retrieve(subscription.id)
+```
 
 ## Development
 
 After checking out the repo, run `bin/setup` to install dependencies. Then, run `rake spec` to run the tests. You can also run `bin/console` for an interactive prompt that will allow you to experiment.
 
-To install this gem onto your local machine, run `bundle exec rake install`. To release a new version, update the version number in `version.rb`, and then run `bundle exec rake release`, which will create a git tag for the version, push git commits and tags, and push the `.gem` file to [rubygems.org](https://rubygems.org).
+To install this gem onto your local machine, run `bundle exec rake install`.
 
 ## Contributing
 
-Bug reports and pull requests are welcome on GitHub at https://github.com/[USERNAME]/lazy-sunday-1883.
+Bug reports and pull requests are welcome on GitHub.

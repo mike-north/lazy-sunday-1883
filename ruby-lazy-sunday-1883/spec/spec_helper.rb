@@ -1,5 +1,6 @@
+# typed: false
 require "bundler/setup"
-require "lazy/sunday/1883"
+require "lazy/sunday/lazy-sunday-1883"
 
 RSpec.configure do |config|
   # Enable flags like --only-failures and --next-failure
