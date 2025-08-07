@@ -1,0 +1,30 @@
+{
+  "name": "lazy-sunday-1883",
+  "version": "0.0.1",
+  "main": "dist/index.js",
+  "scripts": {
+    "build": "tsc",
+    "test:watch": "vitest",
+    "test": "vitest run"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/mike-north/preview-patch-example.git"
+  },
+  "author": "Mike North <michael.l.north@gmail.com>",
+  "license": "UNLICENSED",
+  "bugs": {
+    "url": "https://github.com/mike-north/preview-patch-example/issues"
+  },
+  "homepage": "https://github.com/mike-north/preview-patch-example#readme",
+  "description": "",
+  "devDependencies": {
+    "@types/node": "^24.2.0",
+    "eslint-typescript": "^1.1.0",
+    "typescript": "^5.9.2",
+    "vitest": "^3.2.4"
+  },
+  "peerDependencies": {
+    "stripe": "^17.0.0"
+  }
+}
